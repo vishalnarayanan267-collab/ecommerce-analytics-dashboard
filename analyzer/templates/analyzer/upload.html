@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CSV Analyzer</title>
+</head>
+<body>
+    <h1>CSV Analyzer</h1>
+    <p>Select a CSV file to analyze.</p>
+    <form method="POST" enctype="multipart/form-data">
+
+        {% csrf_token %}
+    <input type="file" name="csv_file" accept=".csv" required>  
+   <button type="submit">
+            Upload CSV
+        </button>
+</form>
+{% if filename %}
+
+<hr>
+<h2>Analysis Result</h2>
+<h3>Upload Successful</h3>
+
+<p><strong>Filename:</strong> {{ filename }}</p>
+
+<p><strong>Size:</strong> {{ filesize }} bytes</p>
+<p><strong>Rows:</strong> {{ rows }}</p>
+
+<p><strong>Columns:</strong> {{ columns }}</p>
+
+<p><strong>Column Names:</strong></p>
+
+<ul>
+    {% for column in column_names %}
+        <li>{{ column }}</li>
+    {% endfor %}
+</ul>
+
+<h3>First 5 Rows</h3>
+{{ preview|safe }}
+
+{% endif %}
+</body>
+
+</html>
+
+
+
+
+
+
+
+
+   
+
+    
