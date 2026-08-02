@@ -20,12 +20,14 @@
 <h2>Analysis Result</h2>
 <h3>Upload Successful</h3>
 
+
 <p><strong>Filename:</strong> {{ filename }}</p>
 
 <p><strong>Size:</strong> {{ filesize }} bytes</p>
 <p><strong>Rows:</strong> {{ rows }}</p>
 
 <p><strong>Columns:</strong> {{ columns }}</p>
+<p><strong>Memory Usage:</strong>{{ summary.memory_usage }} bytes</p>
 
 <p><strong>Column Names:</strong></p>
 
@@ -34,11 +36,54 @@
         <li>{{ column }}</li>
     {% endfor %}
 </ul>
+<h3>Missing Values Report</h3>
+<table border="1">
+    <tr>
+        <th>Column</th>
+        <th>Missing Values</th>
+        <th>Percentage</th>
+    </tr>
+    {% for item in summary.missing_report %}
+    <tr>
+        <td>{{ item.column }}</td>
+        <td>{{ item.missing_count }}</td>
+        <td>{{ item.missing_percentage|floatformat:2 }}%</td>
+    </tr>
+    {% endfor %}
+</table>
 
 <h3>First 5 Rows</h3>
 {{ preview|safe }}
 
 {% endif %}
+<h3>Statistics Report</h3>
+
+<table border="1">
+
+<tr>
+    <th>Column</th>
+    <th>Mean</th>
+    <th>Median</th>
+    <th>Min</th>
+    <th>Max</th>
+    <th>Std</th>
+</tr>
+
+{% for item in summary.statistics_report %}
+
+<tr>
+    <td>{{ item.column }}</td>
+    <td>{{ item.mean }}</td>
+    <td>{{ item.median }}</td>
+    <td>{{ item.min }}</td>
+    <td>{{ item.max }}</td>
+    <td>{{ item.std }}</td>
+</tr>
+
+{% endfor %}
+
+</table>
+<h3>Data Quality Score: {{ dashboard_data.kpis.quality_score }}%</h3>
 </body>
 
 </html>

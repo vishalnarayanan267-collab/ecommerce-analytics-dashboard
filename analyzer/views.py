@@ -1,26 +1,21 @@
+from django.http import JsonResponse
+from .services import analyze_csv
+from django.views.decorators.csrf import csrf_exempt
 
 
-import pandas as pd
-from django.shortcuts import render
-
+@csrf_exempt
 def upload_csv(request):
-  
+    print("✅ upload_csv VIEW CALLED")
+
     if request.method == "POST":
 
         uploaded_file = request.FILES["csv_file"]
-        df = pd.read_csv(uploaded_file)
 
-        context = {
-            "filename": uploaded_file.name,
-            "filesize": uploaded_file.size,
-            "rows": len(df),
-            "columns": len(df.columns),
-            "column_names": df.columns.tolist(),
-            "preview": df.head().to_html(classes="table")
-        }
+        dashboard_data = analyze_csv(uploaded_file)
 
-        return render(request, "analyzer/upload.html", context)
+        return JsonResponse(dashboard_data)
 
-    return render(request, "analyzer/upload.html")
-
-
+    return JsonResponse(
+        {"error": "POST request required"},
+        status=400
+    )
