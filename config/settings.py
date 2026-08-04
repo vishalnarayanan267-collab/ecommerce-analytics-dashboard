@@ -23,9 +23,9 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = 'django-insecure-w+123us@8c%1)5iy_f1+*l84a7nlrhs_^qgwh-k*9x-9*0pbh3'
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = False
 
-ALLOWED_HOSTS = ["localhost", "127.0.0.1"]
+ALLOWED_HOSTS = ["localhost", "127.0.0.1", "ecommerce-analytics-dashboard-production-506f.up.railway.app"]
 
 
 # Application definition
@@ -122,5 +122,6 @@ CORS_ALLOWED_ORIGINS = [
     "http://localhost:5173",
 ]
 CSRF_TRUSTED_ORIGINS = [
-    "http://localhost:5173",
+    "http://localhost:5173",,
+    "https://ecommerce-analytics-dashboard-production-506f.up.railway.app",
 ]
