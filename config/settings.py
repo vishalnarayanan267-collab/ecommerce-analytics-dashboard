@@ -120,6 +120,7 @@ USE_TZ = True
 STATIC_URL = 'static/'
 CORS_ALLOWED_ORIGINS = [
     "http://localhost:5173",
+    "https://ecommerce-analytics-dashboard-production-506f.up.railway.app",
 ]
 CSRF_TRUSTED_ORIGINS = [
     "http://localhost:5173",
