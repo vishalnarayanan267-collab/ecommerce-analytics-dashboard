@@ -120,11 +120,13 @@ USE_TZ = True
 STATIC_URL = 'static/'
 CORS_ALLOWED_ORIGINS = [
     "http://localhost:5173",
-    "https://ecommerce-analytics-dashboard-production-506f.up.railway.app",
-    "https://medical-dashboard-indol.vercel.app/"   
+    "https://ecommerce-analytics-dashboard-production-506f.up.railway.app", 
+    "https://medipulse-bi.netlify.app",
+    "https://medical-dashboard-indol.vercel.app"   
 ]
 CSRF_TRUSTED_ORIGINS = [
     "http://localhost:5173",
     "https://ecommerce-analytics-dashboard-production-506f.up.railway.app",
-    "https://medical-dashboard-indol.vercel.app/"   
+    "https://medipulse-bi.netlify.app",
+    "https://medical-dashboard-indol.vercel.app"   
 ]
