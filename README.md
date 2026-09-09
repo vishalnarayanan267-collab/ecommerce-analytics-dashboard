@@ -1,21 +1,55 @@
-# Lifecare Data Project
+# Business Analytics Dashboard — Django Backend
 
-## Objective
+## Tagline
 
-Build a Business Intelligence platform for Lifecare Medical Agency.
+A Django-based analytics API that processes uploaded CSV datasets with Pandas and NumPy and returns structured insights to an interactive business dashboard.
 
-## Goals
+## 📌 Overview
 
-- Analyze sales
-- Track inventory
-- Monitor outstanding payments
-- Build dashboards
-- Automate business reports
+This repository contains the **backend and data-processing layer** of the Business Analytics Dashboard Application.
 
-## Tech Stack
+The backend receives CSV files uploaded from the React frontend, processes the dataset using **Python, Pandas, and NumPy**, performs data-quality and statistical analysis, and returns the results as structured JSON.
 
-- Python
-- Pandas
-- DuckDB
-- Plotly
-- Django
+The backend is designed as a reusable analytics service that separates **data processing** from the frontend presentation layer.
+
+---
+
+## ❗ Problem Statement
+
+Business data is often stored and exchanged as CSV or spreadsheet files. Before useful analysis can be performed, users may need to manually inspect:
+
+- Missing values
+- Duplicate records
+- Column data types
+- Dataset structure
+- Numerical statistics
+- Overall data quality
+
+This process can become repetitive and time-consuming when working with multiple datasets.
+
+The backend addresses this problem by providing a reusable processing workflow that accepts a CSV file and automatically generates structured analytical results.
+
+---
+
+## 💡 Our Solution
+
+The backend provides a Django API that accepts an uploaded CSV file and processes it through a dedicated analysis service.
+
+The core workflow is:
+
+```text
+CSV Upload
+    ↓
+Django API
+    ↓
+Uploaded File
+    ↓
+Pandas DataFrame
+    ↓
+Pandas + NumPy Analysis
+    ↓
+Data Quality + Statistics
+    ↓
+JSON-Compatible Results
+    ↓
+React Dashboard
